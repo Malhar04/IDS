@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Web Application</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 40px; border-radius: 15px; margin-bottom: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .header h1 { font-size: 3em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .info-box { background: linear-gradient(45deg, #e3f2fd, #bbdefb); border: 1px solid #2196f3; color: #0d47a1; padding: 20px; border-radius: 10px; margin: 25px 0; }
+        .info-box h3 { margin-bottom: 10px; display: flex; align-items: center; }
+        .info-box h3::before { content: 'ℹ️'; margin-right: 10px; font-size: 1.2em; }
+        .warning-box { background: linear-gradient(45deg, #fff3e0, #ffe0b2); border: 1px solid #ff9800; color: #e65100; padding: 20px; border-radius: 10px; margin: 25px 0; }
+        .warning-box h3 { margin-bottom: 15px; display: flex; align-items: center; }
+        .warning-box h3::before { content: '⚠️'; margin-right: 10px; font-size: 1.2em; }
+        .warning-box ul { margin: 10px 0 10px 20px; }
+        .warning-box code { background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 3px; font-family: 'Monaco', 'Menlo', monospace; }
+        .form-section { background: white; padding: 30px; border-radius: 15px; margin: 25px 0; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .form-section h3 { color: #333; margin-bottom: 20px; font-size: 1.4em; display: flex; align-items: center; }
+        .form-section h3::before { margin-right: 10px; font-size: 1.1em; }
+        .login h3::before { content: '👤'; }
+        .search h3::before { content: '🔍'; }
+        .upload h3::before { content: '📁'; }
+        .comments h3::before { content: '💬'; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #4facfe; box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1); }
+        .btn { background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.3s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4); }
+        .admin-section { text-align: center; margin: 40px 0; padding: 30px; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 15px; }
+        .admin-btn { background: rgba(255,255,255,0.2); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 10px; font-weight: bold; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s; }
+        .admin-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+        .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; }
+        .feature-highlight { background: #e8f5e8; border: 1px solid #4caf50; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .feature-highlight h4 { color: #2e7d32; margin-bottom: 8px; }
+        @media (max-width: 768px) { .demo-grid { grid-template-columns: 1fr; } .container { padding: 15px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 Demo Web Application</h1>
+            <p>Protected by Educational Web Application Firewall</p>
+        </div>
+        
+        <div class="info-box">
+            <h3>WAF Protection Active</h3>
+            <p>This demo application is protected by a Web Application Firewall that detects and blocks common security threats in real-time. All requests are monitored and analyzed for malicious patterns.</p>
+        </div>
+        
+        <div class="warning-box">
+            <h3>Test the WAF Protection</h3>
+            <p>Try submitting these malicious payloads in the forms below to see the WAF in action:</p>
+            <ul>
+                <li><code>1' OR 1=1--</code> - SQL Injection attack</li>
+                <li><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> - Cross-Site Scripting</li>
+                <li><code>../../../etc/passwd</code> - Path Traversal attack</li>
+                <li><code>; rm -rf /</code> - Command Injection attempt</li>
+                <li><code>UNION SELECT * FROM users</code> - SQL UNION injection</li>
+            </ul>
+            <p><strong>Note:</strong> These are safe test payloads for educational purposes only.</p>
+        </div>
+        
+        <div class="demo-grid">
+            <div class="form-section login">
+                <h3>User Authentication</h3>
+                <form method="post" action="/">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn">🔐 Login</button>
+                </form>
+                <div class="feature-highlight">
+                    <h4>Security Features:</h4>
+                    <p>SQL injection detection, credential stuffing protection, and brute force prevention.</p>
+                </div>
+            </div>
+            
+            <div class="form-section search">
+                <h3>Search Engine</h3>
+                <form method="get" action="/">
+                    <div class="form-group">
+                        <label for="search">Search Query:</label>
+                        <input type="text" id="search" name="q" placeholder="Enter search terms">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <input type="text" id="category" name="category" placeholder="Optional category filter">
+                    </div>
+                    <button type="submit" class="btn">🔍 Search</button>
+                </form>
+                <div class="feature-highlight">
+                    <h4>Protection Against:</h4>
+                    <p>XSS attacks, LDAP injection, and malicious search queries.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-grid">
+            <div class="form-section upload">
+                <h3>File Upload System</h3>
+                <form method="post" action="/" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="file">Select File:</label>
+                        <input type="file" id="file" name="file">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">File Description:</label>
+                        <input type="text" id="description" name="description" placeholder="Describe your file">
+                    </div>
+                    <button type="submit" class="btn">📤 Upload File</button>
+                </form>
+                <div class="feature-highlight">
+                    <h4>Upload Security:</h4>
+                    <p>Malicious file detection, double extension attacks prevention, and executable file blocking.</p>
+                </div>
+            </div>
+            
+            <div class="form-section comments">
+                <h3>User Comments</h3>
+                <form method="post" action="/">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Comment:</label>
+                        <textarea id="comment" name="comment" rows="4" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">💬 Post Comment</button>
+                </form>
+                <div class="feature-highlight">
+                    <h4>Comment Protection:</h4>
+                    <p>XSS prevention, spam detection, and malicious content filtering.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>🧪 Advanced Testing Interface</h3>
+            <p>Use this form to test various attack vectors and see how the WAF responds:</p>
+            <form method="post" action="/">
+                <div class="form-group">
+                    <label for="test-payload">Test Payload:</label>
+                    <textarea id="test-payload" name="test_payload" rows="3" placeholder="Enter malicious payload for testing (e.g., SQL injection, XSS, etc.)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="attack-type">Attack Type:</label>
+                    <input type="text" id="attack-type" name="attack_type" placeholder="e.g., SQL Injection, XSS, Path Traversal">
+                </div>
+                <button type="submit" class="btn">🎯 Test Attack</button>
+            </form>
+        </div>
+        
+        <div class="admin-section">
+            <h2 style="color: white; margin-bottom: 20px;">🛡️ WAF Management</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 25px;">Monitor security events, view logs, and manage firewall rules</p>
+            <a href="/waf-admin" class="admin-btn">📊 Security Dashboard</a>
+            <a href="/waf-admin" class="admin-btn">📋 View Logs</a>
+            <a href="/waf-admin" class="admin-btn">⚙️ Manage Rules</a>
+        </div>
+        
+        <div class="info-box">
+            <h3>Educational Purpose</h3>
+            <p>This is a demonstration application designed for cybersecurity education. It showcases how a Web Application Firewall protects against common web vulnerabilities including those listed in the OWASP Top 10. The WAF monitors all HTTP requests and responses, applying security rules to detect and block malicious activity.</p>
+        </div>
+    </div>
+</body>
+</html>
